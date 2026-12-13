@@ -1,8 +1,8 @@
 var APP_DATA = {
   "scenes": [
     {
-      "id": "0-dji_20261212140854_0006_v",
-      "name": "DJI_20261212140854_0006_V",
+      "id": "BTB Climate Resilience Innovation Hub",
+      "name": "BTB Climate Resilience Innovation Hub",
       "levels": [
         {
           "tileSize": 256,
