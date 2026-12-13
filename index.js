@@ -389,4 +389,44 @@
   // Display the initial scene.
   switchScene(scenes[0]);
 
+
+// Hide the scroll indicator when the visitor starts scrolling
+document.addEventListener("DOMContentLoaded", function () {
+  const scrollHint = document.getElementById("scroll-hint");
+
+  if (!scrollHint) return;
+
+  function hideScrollHint() {
+    scrollHint.classList.add("hidden");
+
+    window.removeEventListener("wheel", hideScrollHint);
+    window.removeEventListener("touchmove", hideScrollHint);
+    window.removeEventListener("scroll", hideScrollHint);
+    window.removeEventListener("keydown", handleKeydown);
+  }
+
+  function handleKeydown(event) {
+    if (["ArrowDown", "PageDown", " ", "End"].includes(event.key)) {
+      hideScrollHint();
+    }
+  }
+
+  window.addEventListener("wheel", hideScrollHint, {
+    once: true,
+    passive: true
+  });
+
+  window.addEventListener("touchmove", hideScrollHint, {
+    once: true,
+    passive: true
+  });
+
+  window.addEventListener("scroll", hideScrollHint, {
+    once: true,
+    passive: true
+  });
+
+  window.addEventListener("keydown", handleKeydown);
+});
+
 })();
